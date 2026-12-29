@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幼儿中文拼音作业与测验</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', sans-serif; background-color: #f0f8ff; text-align: center; padding: 20px; }
+        .card { background: white; border-radius: 15px; padding: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 400px; margin: 0 auto; }
+        h1 { color: #ff6b6b; }
+        .btn { background: #4ecdc4; color: white; border: none; padding: 10px 20px; margin: 10px; border-radius: 20px; font-size: 18px; cursor: pointer; }
+        .btn:hover { background: #3db2aa; }
+        #result { font-size: 20px; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>🎈 拼音小测验 🎈</h1>
+        <p>小朋友，请选出正确的拼音！</p>
+        <h2 id="question">题目加载中...</h2>
+        <div id="options"></div>
+        <div id="result"></div>
+        <button class="btn" onclick="nextQuestion()">下一题</button>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "苹果 的拼音是？", options: ["píng guǒ", "pín guǒ", "píng gǒ"], answer: "píng guǒ" },
+            { q: "大象 的拼音是？", options: ["dà xiàng", "dà iàng", "tà xiàng"], answer: "dà xiàng" },
+            { q: "月亮 的拼音是？", options: ["yuè liàng", "yè liàng", "yuè niàng"], answer: "yuè liàng" },
+            { q: "太阳 的拼音是？", options: ["tài yáng", "dài yáng", "tài iáng"], answer: "tài yáng" }
+        ];
+
+        let currentQ = 0;
+
+        function loadQuestion() {
+            document.getElementById("result").innerText = "";
+            document.getElementById("question").innerText = questions[currentQ].q;
+            const optionsDiv = document.getElementById("options");
+            optionsDiv.innerHTML = "";
+            questions[currentQ].options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(opt);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected) {
+            const resultDiv = document.getElementById("result");
+            if (selected === questions[currentQ].answer) {
+                resultDiv.innerText = "🎉 答对啦！真棒！";
+                resultDiv.style.color = "green";
+            } else {
+                resultDiv.innerText = "❌ 答错了，再想想哦~";
+                resultDiv.style.color = "red";
+            }
+        }
+
+        function nextQuestion() {
+            currentQ = (currentQ + 1) % questions.length;
+            loadQuestion();
+        }
+
+        // 初始化加载第一题
+        loadQuestion();
+    </script>
+</body>
+</html>
